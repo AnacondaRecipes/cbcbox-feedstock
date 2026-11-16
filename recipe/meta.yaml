@@ -6,23 +6,23 @@ package:
   version: {{ version }}
 
 source:
-  url: https://files.pythonhosted.org/packages/34/19/d866081b826f223ba3d531eef8f9e0868b6d767a961c095ba1ab7ee9e90b/cbcbox-2.937-py3-none-manylinux2014_x86_64.whl
-  sha256: f78cba63a977c40b696c235e32468837207605fbae05e43b21ddaacd98910096
+  url: https://files.pythonhosted.org/packages/5e/d8/e8b33db8840dbd678cc9b459dd02cf287e3c313566c149a28a7bf29f8594/cbcbox-2.937-py3-none-win_amd64.whl
+  sha256: 9c49899a4f92387e45627b648e7bfecd12331c072575ff9f340934f7277e80e6
 
 build:
   number: 0
-  #skip: true  # [not win]
-  script: "{{ PYTHON }} -m pip install {{ name }}-{{ version }}-py3-none-manylinux2014_x86_64.whl -vv --no-deps --no-build-isolation"
+  skip: true  # [not win]
+  script: "{{ PYTHON }} -m pip install {{ name }}-{{ version }}-py3-none-win_amd64.whl -vv --no-deps --no-build-isolation"
   ignore_run_exports:
     - python
-  missing_dso_whitelist:
-    - "*/libm.so.6"
-    - "*/libdl.so.2"
-    - "*/libc.so.6"
-    - "*/libpthread.so.0"
-    - "*/librt.so.1"
-    - "*/ld-linux-x86-64.so.2"
-    - "*/ld-linux-x86-64.so.2"
+  #missing_dso_whitelist:
+  #  - "*/libm.so.6"
+  #  - "*/libdl.so.2"
+  #  - "*/libc.so.6"
+  #  - "*/libpthread.so.0"
+  #  - "*/librt.so.1"
+  #  - "*/ld-linux-x86-64.so.2"
+  #  - "*/ld-linux-x86-64.so.2"
     #- "*/lib*.dll"
     #- "*/zlib1.dll"
 
@@ -30,13 +30,13 @@ requirements:
   host:
     - python
     - pip
-    - zlib >=1.2.13,<2.0.0a0
+    - zlib >=1.2.13,<2.0.0a0 # [linux]
   run:
     - python
     - pip
-    - zlib >=1.2.13,<2.0.0a0
-    - libgcc >=14
-    - libstdcxx >=14
+    - zlib >=1.2.13,<2.0.0a0	# [linux]
+    - libgcc >=14	# [linux]
+    - libstdcxx >=14	# [linux]
 
 test:
   imports:
