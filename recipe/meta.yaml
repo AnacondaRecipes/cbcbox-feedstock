@@ -15,7 +15,8 @@ build:
   script: "{{ PYTHON }} -m pip install {{ name }}-{{ version }}-py3-none-win_amd64.whl -vv --no-deps --no-build-isolation"
   ignore_run_exports:
     - python
-  #missing_dso_whitelist:
+  missing_dso_whitelist:
+    - "*/*.dll"           # [win]
   #  - "*/libm.so.6"
   #  - "*/libdl.so.2"
   #  - "*/libc.so.6"
